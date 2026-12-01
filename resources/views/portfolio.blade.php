@@ -6,6 +6,9 @@
         <title>{{ $profile['name'] }} — {{ $profile['role'] }} Portfolio</title>
         <meta name="description" content="Portfolio of {{ $profile['name'] }}, {{ $profile['role'] }} — {{ $profile['tagline'] }}">
 
+        <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">

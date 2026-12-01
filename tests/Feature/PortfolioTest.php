@@ -9,6 +9,7 @@ it('displays Abegail Delicano portfolio page with her portrait', function () {
         ->assertSee('Abegail Delicano')
         ->assertSee('4th Year BSIT Student')
         ->assertSee('images/abegail-delicano.jpg')
+        ->assertSee('images/favicon.png')
         ->assertSee('Premium Account Seller')
         ->assertSee('Brand Manager')
         ->assertSee('eTAP')
