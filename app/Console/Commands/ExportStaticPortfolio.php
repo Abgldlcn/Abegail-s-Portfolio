@@ -52,6 +52,16 @@ class ExportStaticPortfolio extends Command
         $html = str_replace(['"/images/', '"/build/'], ['"./images/', '"./build/'], $html);
 
         File::put($outputDir.DIRECTORY_SEPARATOR.'index.html', $html);
+
+        $resumeHtml = $controller->resume()->with([
+            'isStatic' => true,
+        ])->render();
+        if ($appUrl !== '') {
+            $resumeHtml = str_replace([$appUrl.'/images/', $appUrl.'/build/'], ['./images/', './build/'], $resumeHtml);
+        }
+        $resumeHtml = str_replace(['"/images/', '"/build/'], ['"./images/', '"./build/'], $resumeHtml);
+        File::put($outputDir.DIRECTORY_SEPARATOR.'resume.html', $resumeHtml);
+
         File::put($outputDir.DIRECTORY_SEPARATOR.'CNAME', "abgldlcn.com\n");
         File::put($outputDir.DIRECTORY_SEPARATOR.'.nojekyll', '');
 

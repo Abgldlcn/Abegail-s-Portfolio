@@ -34,6 +34,16 @@ it('displays Abegail Delicano portfolio page with her portrait', function () {
         ->assertDontSee('OJT');
 });
 
+it('displays the tailored printable resume page', function () {
+    $response = $this->get(route('portfolio.resume'));
+
+    $response->assertOk()
+        ->assertSee('Abegail Delicano')
+        ->assertSee('Davao Del Sur State College')
+        ->assertSee('Outbound Cold Calling')
+        ->assertSee('MALALAG VIRTUAL ASSISTANT WORKSHOP');
+});
+
 it('validates contact form submissions', function () {
     $response = $this->post(route('portfolio.contact'), []);
 

@@ -37,7 +37,7 @@ class PortfolioController extends Controller
             ],
             'skillGroups' => [
                 [
-                    'title' => 'Programming & Web',
+                    'title' => 'Basic Programming & Web',
                     'description' => 'Foundational knowledge in building academic software, databases, and web layouts.',
                     'skills' => ['C#', 'PHP', 'MySQL', 'CSS'],
                 ],
@@ -113,6 +113,79 @@ class PortfolioController extends Controller
                     'degree' => 'IT Capstone & Systems Development',
                     'details' => 'Led end-to-end requirements gathering, ERD modeling, UI prototyping, and full-stack Laravel implementation for campus-focused software.',
                 ],
+            ],
+        ]);
+    }
+
+    /**
+     * Display the tailored printable resume page.
+     */
+    public function resume(): View
+    {
+        return view('resume', [
+            'profile' => [
+                'name' => 'Abegail Delicano',
+                'email' => 'abegaildelicano75@gmail.com',
+                'phone' => '+639351055003',
+                'location' => 'Digos City, Davao del Sur, Philippines',
+                'linkedin' => 'https://www.linkedin.com/in/abegail-delicano-84a1662b5/',
+                'website' => 'abgldlcn.com',
+                'photo' => asset('images/abegail-delicano.jpg'),
+            ],
+            'summary' => 'Motivated and dependable 4th Year BS Information Technology student and Virtual Assistant with strong English communication skills, a friendly and confident phone personality, and hands-on experience in client outreach, lead follow-ups, appointment scheduling, and spreadsheet record management. Proficient in Google Workspace (Sheets, Docs, Calendar, Gmail), Microsoft Excel, and Make.com workflows, with a reliable internet connection and quiet home workspace ready for part-time real estate cold calling and lead generation.',
+            'experience' => [
+                [
+                    'company' => 'Self Employed',
+                    'role' => 'Premium Account Seller',
+                    'period' => 'Jan 2025 – Present',
+                    'bullets' => [
+                        'Managed end-to-end outbound client outreach, inquiry handling, customer onboarding, and consistent follow-ups to convert prospects into repeat buyers.',
+                        'Maintained accurate customer, order, and renewal records in spreadsheets while delivering friendly, responsive after-sales communication and troubleshooting.',
+                    ],
+                ],
+                [
+                    'company' => 'Jewelry Brand',
+                    'role' => 'Brand Manager',
+                    'period' => '2023 – 2024',
+                    'bullets' => [
+                        'Communicated directly with prospective customers online, answered product inquiries, qualified buyer interest, and guided clients through orders.',
+                        'Coordinated promotions, tracked customer feedback, and maintained organized brand and sales documentation across digital channels.',
+                    ],
+                ],
+            ],
+            'education' => [
+                'school' => 'Davao Del Sur State College',
+                'degree' => 'BS Information Technology',
+                'period' => '2023 – 2026',
+            ],
+            'skills' => [
+                'Outbound Cold Calling',
+                'Lead Generation & Qualification',
+                'Appointment Scheduling',
+                'Script Adherence',
+                'CRM & Spreadsheet Tracking',
+                'Client Communication',
+                'Follow-Ups',
+                'Data Entry',
+                'Google Calendar',
+                'Google Sheets',
+                'Google Docs',
+                'Google Drive',
+                'Gmail',
+                'Microsoft Excel',
+                'Microsoft Word',
+                'Make.com',
+            ],
+            'certifications' => [
+                'MALALAG VIRTUAL ASSISTANT WORKSHOP — VA ROOKIES PH — 2025',
+                'INTRODUCTION TO COMPUTER SYSTEMS SERVICING — TESDA ONLINE PROGRAM — 2026',
+                'INSTALLING AND CONFIGURING COMPUTER SYSTEMS — TESDA ONLINE PROGRAM — 2026',
+                'BUGSAI TBI PROVINCIAL ROADSHOW, DAVAO DEL SUR LEG — DOST-DNSC — 2025',
+            ],
+            'project' => [
+                'title' => 'eTAP: Electronic Timekeeping and Payroll Management System',
+                'period' => '2025–2026',
+                'description' => 'Contributed to building an integrated record-keeping and scheduling system using C# and MySQL, featuring structured data entry, attendance tracking, request management, and automated reporting—strengthening attention to detail and accurate database/spreadsheet record management.',
             ],
         ]);
     }
