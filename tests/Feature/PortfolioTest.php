@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\File;
+
 it('displays Abegail Delicano portfolio page with her portrait', function () {
     $response = $this->get(route('portfolio'));
 
@@ -47,4 +49,19 @@ it('accepts valid contact form submissions', function () {
 
     $response->assertRedirect(route('portfolio').'#contact')
         ->assertSessionHas('contact_sent');
+});
+
+it('exports a static portfolio site with CNAME and assets', function () {
+    $outputDir = storage_path('framework/testing/static-export');
+
+    $this->artisan('portfolio:export', ['output' => $outputDir])
+        ->assertSuccessful();
+
+    expect(file_exists($outputDir.'/index.html'))->toBeTrue()
+        ->and(file_exists($outputDir.'/CNAME'))->toBeTrue()
+        ->and(trim(file_get_contents($outputDir.'/CNAME')))->toBe('abgldlcn.com')
+        ->and(file_exists($outputDir.'/images/abegail-delicano.jpg'))->toBeTrue()
+        ->and(file_get_contents($outputDir.'/index.html'))->toContain('./images/abegail-delicano.jpg');
+
+    File::deleteDirectory($outputDir);
 });

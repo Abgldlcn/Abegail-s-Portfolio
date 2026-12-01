@@ -380,7 +380,17 @@
                                 </div>
                             @endif
 
-                            <form method="POST" action="{{ route('portfolio.contact') }}" class="space-y-5">
+                            <div id="static-contact-status" class="mb-6 hidden rounded-xl border border-teal-500/30 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-800 dark:bg-teal-950/60 dark:text-teal-300"></div>
+
+                            <form
+                                id="portfolio-contact-form"
+                                method="POST"
+                                action="{{ !empty($isStatic) ? '#' : route('portfolio.contact') }}"
+                                data-static-contact="{{ !empty($isStatic) ? 'true' : 'false' }}"
+                                data-webhook-url="{{ $webhookUrl ?? '' }}"
+                                data-contact-email="{{ $profile['email'] }}"
+                                class="space-y-5"
+                            >
                                 @csrf
                                 <div class="grid gap-5 sm:grid-cols-2">
                                     <div>

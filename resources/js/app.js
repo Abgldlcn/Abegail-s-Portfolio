@@ -64,4 +64,56 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+
+    const contactForm = document.getElementById('portfolio-contact-form');
+    const contactStatus = document.getElementById('static-contact-status');
+
+    if (contactForm && contactForm.dataset.staticContact === 'true') {
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(contactForm);
+            const payload = {
+                name: String(formData.get('name') ?? '').trim(),
+                email: String(formData.get('email') ?? '').trim(),
+                subject: String(formData.get('subject') ?? '').trim(),
+                message: String(formData.get('message') ?? '').trim(),
+            };
+
+            const webhookUrl = (contactForm.dataset.webhookUrl || '').trim();
+            const contactEmail = (contactForm.dataset.contactEmail || '').trim();
+
+            if (webhookUrl !== '') {
+                try {
+                    const response = await fetch(webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Request failed');
+                    }
+
+                    if (contactStatus) {
+                        contactStatus.textContent = 'Thank you for reaching out! Your message has been sent.';
+                        contactStatus.classList.remove('hidden');
+                    }
+                    contactForm.reset();
+
+                    return;
+                } catch {
+                    // Fall back to mailto if webhook request fails.
+                }
+            }
+
+            const body = `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`;
+            window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
+
+            if (contactStatus) {
+                contactStatus.textContent = `Opening your email app to send your message to ${contactEmail}.`;
+                contactStatus.classList.remove('hidden');
+            }
+        });
+    }
 });
